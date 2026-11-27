@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Weekend + Dia do 30 · Batimento de meta · Grupo Fresh Food</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#14472c;--verde2:#2f7a4f;--laranja:#e8a33a;--creme:#f6f2ea;--txt:#1e2a22;--cinza:#6b746e;--linha:#e3ddd0;--vermelho:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font-family:Roboto,Arial,sans-serif;color:var(--txt);background:var(--creme)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--laranja);padding-bottom:12px}
+h1{font-family:Anton,sans-serif;font-weight:400;color:var(--verde);font-size:clamp(26px,4vw,40px);margin:0;line-height:1.05;letter-spacing:.3px}
+.sub{color:var(--cinza);margin-top:4px;font-size:15px}
+header img{height:52px}
+.upd{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:14px;color:var(--cinza)}
+.dot{width:9px;height:9px;border-radius:50%;background:#2fb35a;box-shadow:0 0 0 0 rgba(47,179,90,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(47,179,90,0)}100%{box-shadow:0 0 0 0 rgba(47,179,90,0)}}
+.hero{margin-top:12px;background:var(--verde);color:#fff;border-radius:16px;padding:22px 24px}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.hero .lbl{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#cfe3d6}
+.hero .big{font-family:Anton,sans-serif;font-size:clamp(34px,6vw,56px);line-height:1}
+.hero .pct{font-family:Anton,sans-serif;font-size:clamp(40px,7vw,66px);color:var(--laranja);line-height:1}
+.bar{height:16px;border-radius:10px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:16px;position:relative}
+.bar i{display:block;height:100%;background:var(--laranja);border-radius:10px;transition:width .8s}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.kpi{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--linha)}
+.kpi .l{font-size:12px;color:var(--cinza);text-transform:uppercase;letter-spacing:.6px}
+.kpi .v{font-family:Anton,sans-serif;font-size:28px;color:var(--verde);margin-top:4px}
+h2{font-family:Anton,sans-serif;font-weight:400;color:var(--verde);font-size:24px;margin:30px 0 10px;letter-spacing:.3px}
+.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pd{background:#fff;border-radius:14px;padding:16px;border:2px solid var(--linha);text-align:center}
+.pd.p1{border-color:var(--laranja);background:#fff8ea}
+.pd .pos{font-family:Anton,sans-serif;font-size:30px;color:var(--laranja)}
+.pd .n{font-weight:700;font-size:17px;margin:4px 0}
+.pd .s{color:var(--cinza);font-size:13px}
+.pd .x{font-family:Anton,sans-serif;font-size:26px;color:var(--verde);margin-top:6px}
+.sups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.sp{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--linha);cursor:pointer}
+.sp.on{outline:3px solid var(--verde2)}
+.sp .t{display:flex;justify-content:space-between;align-items:baseline}
+.sp .n{font-weight:700;font-size:16px}.sp .q{font-family:Anton,sans-serif;font-size:22px;color:var(--verde)}
+.sp .m{font-size:13px;color:var(--cinza);margin-top:2px}
+.mbar{height:8px;border-radius:6px;background:#ece6d8;overflow:hidden;margin-top:8px}
+.mbar i{display:block;height:100%;background:var(--verde2)}
+.mbar i.ok{background:var(--laranja)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools input{flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid var(--linha);font-size:15px}
+.chip{padding:8px 12px;border-radius:20px;border:1px solid var(--linha);background:#fff;cursor:pointer;font-size:14px}
+.chip.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--linha)}
+th{background:var(--txt);color:#fff;text-align:left;font-weight:500;padding:10px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid #f0ebe0;font-size:15px}
+td.r,th.r{text-align:right}
+td .pb{display:flex;align-items:center;gap:8px;min-width:150px}
+td .pb .mbar{flex:1;margin:0}
+td .pb b{min-width:52px;text-align:right}
+.ok-tag{background:var(--laranja);color:var(--txt);font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px;margin-left:6px;white-space:nowrap}
+.nota{font-size:13px;color:var(--cinza);margin-top:12px;line-height:1.5}
+.err{background:#fdecea;border:2px solid var(--vermelho);color:var(--vermelho);border-radius:10px;padding:12px;margin-top:12px;display:none}
+@media(max-width:640px){.podio{grid-template-columns:1fr}.hide-m{display:none}td,th{padding:9px 8px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>BLACK WEEKEND + DIA DO 30</h1><div class="sub">Batimento de meta · de sexta 27/11 a segunda 30/11</div></div>
+  <img src="logo.png" alt="Grupo Fresh Food">
+</header>
+<div class="upd"><span class="dot"></span><span id="upd">Carregando…</span></div>
+<div class="err" id="err">Não foi possível carregar os dados agora. Tente atualizar a página em alguns minutos.</div>
+
+<section class="hero">
+  <div class="row">
+    <div><div class="lbl">Vendido até agora</div><div class="big" id="real">R$ 0</div><div class="lbl" style="margin-top:6px">de <span id="meta">R$ 0</span> de meta geral</div></div>
+    <div style="text-align:right"><div class="lbl">da meta geral</div><div class="pct" id="pct">0%</div></div>
+  </div>
+  <div class="bar"><i id="barra" style="width:0"></i></div>
+</section>
+
+<div class="kpis">
+  <div class="kpi"><div class="l">Falta vender</div><div class="v" id="falta">R$ 0</div></div>
+  <div class="kpi"><div class="l">Lojas que já bateram</div><div class="v" id="bateram">0</div></div>
+  <div class="kpi"><div class="l">Lojas na disputa</div><div class="v" id="nlojas">0</div></div>
+</div>
+
+<h2>PÓDIO: QUEM MAIS AVANÇOU NA META</h2>
+<div class="podio" id="podio"></div>
+
+<h2>POR SUPERVISOR</h2>
+<div class="sups" id="sups"></div>
+
+<h2>TODAS AS LOJAS</h2>
+<div class="tools"><input id="busca" placeholder="Buscar loja…"><button class="chip on" data-s="">Todos</button><span id="chips"></span></div>
+<table>
+  <thead><tr><th data-k="pos" class="r">#</th><th data-k="loja">Loja</th><th data-k="supervisor" class="hide-m">Supervisor</th><th data-k="meta" class="r">Meta</th><th data-k="realizado" class="r">Vendido</th><th data-k="pct">% da meta</th></tr></thead>
+  <tbody id="tb"></tbody>
+</table>
+<p class="nota">Meta de cada loja: soma da venda de sexta 27/11 a segunda 30/11 (balcão, totem e delivery). A venda do dia em andamento é parcial e atualizada de hora em hora, das 10h às 23h. Os dias que já fecharam entram com o valor final do caixa. O pódio considera a porcentagem da meta de cada loja.</p>
+</div>
+
+<script>
+const URL_API='https://toxvgzwqhexcglffogdt.supabase.co/rest/v1/bf2026_batimento?select=codigo_loja,loja,supervisor,meta,realizado,atualizado_em';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRveHZnendxaGV4Y2dsZmZvZ2R0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5NDQ3MTIsImV4cCI6MjA5OTUyMDcxMn0.Kk8l65_S73RoMBUDaco8uYaat1po32VNAAlrj8_K30M';
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const pc=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:v<1?1:0})+'%';
+let dados=[],filtroSup='',busca='',ordem={k:'pct',d:-1};
+const $=id=>document.getElementById(id);
+
+async function carregar(){
+  try{
+    const r=await fetch(URL_API,{headers:{apikey:KEY,Authorization:'Bearer '+KEY},cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    dados=(await r.json()).map(x=>({...x,meta:+x.meta,realizado:+x.realizado,pct:+x.meta?(+x.realizado)/(+x.meta):0}));
+    $('err').style.display='none'; render();
+  }catch(e){ $('err').style.display='block'; }
+}
+function render(){
+  const M=dados.reduce((s,x)=>s+x.meta,0), R=dados.reduce((s,x)=>s+x.realizado,0), P=M?R/M:0;
+  $('meta').textContent=brl(M); $('real').textContent=brl(R); $('pct').textContent=pc(P);
+  $('barra').style.width=Math.min(100,P*100)+'%';
+  $('falta').textContent=brl(Math.max(0,M-R));
+  $('bateram').textContent=dados.filter(x=>x.pct>=1).length+' de '+dados.length;
+  $('nlojas').textContent=dados.length;
+  const t=dados.map(x=>x.atualizado_em).filter(Boolean).sort().pop();
+  $('upd').textContent=t?'Atualizado em '+new Date(t).toLocaleString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'Aguardando a primeira atualização';
+  // pódio
+  const top=[...dados].sort((a,b)=>b.pct-a.pct).slice(0,3);
+  $('podio').innerHTML=top.map((x,i)=>`<div class="pd ${i==0?'p1':''}"><div class="pos">${i+1}º</div><div class="n">${x.loja}</div><div class="s">${x.supervisor}</div><div class="x">${pc(x.pct)}</div><div class="s">${brl(x.realizado)} de ${brl(x.meta)}</div></div>`).join('');
+  // supervisores
+  const g={}; dados.forEach(x=>{(g[x.supervisor]??={m:0,r:0,n:0,b:0}); g[x.supervisor].m+=x.meta; g[x.supervisor].r+=x.realizado; g[x.supervisor].n++; if(x.pct>=1) g[x.supervisor].b++;});
+  const sl=Object.entries(g).sort((a,b)=>b[1].r/b[1].m-a[1].r/a[1].m);
+  $('sups').innerHTML=sl.map(([s,v])=>{const p=v.r/v.m;return `<div class="sp ${filtroSup==s?'on':''}" data-s="${s}"><div class="t"><span class="n">${s}</span><span class="q">${pc(p)}</span></div><div class="m">${brl(v.r)} de ${brl(v.m)} · ${v.n} lojas · ${v.b} bateram</div><div class="mbar"><i class="${p>=1?'ok':''}" style="width:${Math.min(100,p*100)}%"></i></div></div>`}).join('');
+  document.querySelectorAll('.sp').forEach(el=>el.onclick=()=>{filtroSup=filtroSup==el.dataset.s?'':el.dataset.s; render();});
+  $('chips').innerHTML=sl.map(([s])=>`<button class="chip ${filtroSup==s?'on':''}" data-s="${s}">${s}</button>`).join(' ');
+  document.querySelector('.chip[data-s=""]').classList.toggle('on',!filtroSup);
+  document.querySelectorAll('.chip').forEach(el=>el.onclick=()=>{filtroSup=el.dataset.s; render();});
+  // tabela
+  const rank=[...dados].sort((a,b)=>b.pct-a.pct); rank.forEach((x,i)=>x.pos=i+1);
+  let L=dados.filter(x=>(!filtroSup||x.supervisor==filtroSup)&&x.loja.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(busca));
+  L.sort((a,b)=>{const A=a[ordem.k],B=b[ordem.k]; return (typeof A=='string'?A.localeCompare(B):A-B)*ordem.d;});
+  $('tb').innerHTML=L.map(x=>`<tr><td class="r">${x.pos}º</td><td><b>${x.loja}</b>${x.pct>=1?'<span class="ok-tag">BATEU</span>':''}</td><td class="hide-m">${x.supervisor}</td><td class="r">${brl(x.meta)}</td><td class="r">${brl(x.realizado)}</td><td><div class="pb"><div class="mbar"><i class="${x.pct>=1?'ok':''}" style="width:${Math.min(100,x.pct*100)}%"></i></div><b>${pc(x.pct)}</b></div></td></tr>`).join('');
+}
+$('busca').oninput=e=>{busca=e.target.value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,''); render();};
+document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; ordem={k,d:ordem.k==k?-ordem.d:(k=='loja'||k=='supervisor'||k=='pos'?1:-1)}; render();});
+carregar(); setInterval(carregar,5*60*1000);
+</script>
+</body>
+</html>
