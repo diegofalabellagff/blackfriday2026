@@ -59,7 +59,7 @@ td .pb{display:flex;align-items:center;gap:8px;min-width:150px}
 td .pb .mbar{flex:1;margin:0}
 td .pb b{min-width:52px;text-align:right}
 .ok-tag{background:var(--laranja);color:var(--txt);font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px;margin-left:6px;white-space:nowrap}
-.nota{font-size:13px;color:var(--cinza);margin-top:12px;line-height:1.5}
+#ajustes{color:var(--txt);background:#fff8ea;border:1px solid var(--laranja);border-radius:8px;padding:8px 12px}#ajustes:empty{display:none}.nota{font-size:13px;color:var(--cinza);margin-top:12px;line-height:1.5}
 .err{background:#fdecea;border:2px solid var(--vermelho);color:var(--vermelho);border-radius:10px;padding:12px;margin-top:12px;display:none}
 @media(max-width:640px){.podio{grid-template-columns:1fr}.hide-m{display:none}td,th{padding:9px 8px;font-size:14px}}
 </style>
@@ -99,11 +99,12 @@ td .pb b{min-width:52px;text-align:right}
   <thead><tr><th data-k="pos" class="r">#</th><th data-k="loja">Loja</th><th data-k="supervisor" class="hide-m">Supervisor</th><th data-k="meta" class="r">Meta</th><th data-k="realizado" class="r">Vendido</th><th data-k="pct">% da meta</th></tr></thead>
   <tbody id="tb"></tbody>
 </table>
+<p class="nota" id="ajustes"></p>
 <p class="nota">Meta de cada loja: soma da venda de sexta 27/11 a segunda 30/11 (balcão, totem e delivery). A venda do dia em andamento é parcial e atualizada de hora em hora, das 10h às 23h. Os dias que já fecharam entram com o valor final do caixa. O pódio considera a porcentagem da meta de cada loja.</p>
 </div>
 
 <script>
-const URL_API='https://toxvgzwqhexcglffogdt.supabase.co/rest/v1/bf2026_batimento?select=codigo_loja,loja,supervisor,meta,realizado,atualizado_em';
+const URL_API='https://toxvgzwqhexcglffogdt.supabase.co/rest/v1/bf2026_batimento?select=codigo_loja,loja,supervisor,meta,realizado,ajuste,ajuste_obs,atualizado_em';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRveHZnendxaGV4Y2dsZmZvZ2R0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5NDQ3MTIsImV4cCI6MjA5OTUyMDcxMn0.Kk8l65_S73RoMBUDaco8uYaat1po32VNAAlrj8_K30M';
 const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
 const pc=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:v<1?1:0})+'%';
@@ -114,7 +115,7 @@ async function carregar(){
   try{
     const r=await fetch(URL_API,{headers:{apikey:KEY,Authorization:'Bearer '+KEY},cache:'no-store'});
     if(!r.ok) throw new Error(r.status);
-    dados=(await r.json()).map(x=>({...x,meta:+x.meta,realizado:+x.realizado,pct:+x.meta?(+x.realizado)/(+x.meta):0}));
+    dados=(await r.json()).map(x=>{const v=(+x.realizado)+(+x.ajuste||0);return {...x,meta:+x.meta,realizado:v,aj:+x.ajuste||0,pct:+x.meta?v/(+x.meta):0};});
     $('err').style.display='none'; render();
   }catch(e){ $('err').style.display='block'; }
 }
@@ -127,9 +128,10 @@ function render(){
   $('nlojas').textContent=dados.length;
   const t=dados.map(x=>x.atualizado_em).filter(Boolean).sort().pop();
   $('upd').textContent=t?'Atualizado em '+new Date(t).toLocaleString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'Aguardando a primeira atualização';
+  const aj=dados.filter(x=>x.aj); $('ajustes').innerHTML=aj.map(x=>`<b>* ${x.loja}:</b> ${x.ajuste_obs||('inclui ajuste manual de '+brl(x.aj))}`).join('<br>');
   // pódio
   const top=[...dados].sort((a,b)=>b.pct-a.pct).slice(0,3);
-  $('podio').innerHTML=top.map((x,i)=>`<div class="pd ${i==0?'p1':''}"><div class="pos">${i+1}º</div><div class="n">${x.loja}</div><div class="s">${x.supervisor}</div><div class="x">${pc(x.pct)}</div><div class="s">${brl(x.realizado)} de ${brl(x.meta)}</div></div>`).join('');
+  $('podio').innerHTML=top.map((x,i)=>`<div class="pd ${i==0?'p1':''}"><div class="pos">${i+1}º</div><div class="n">${x.loja}${x.aj?'*':''}</div><div class="s">${x.supervisor}</div><div class="x">${pc(x.pct)}</div><div class="s">${brl(x.realizado)} de ${brl(x.meta)}</div></div>`).join('');
   // supervisores
   const g={}; dados.forEach(x=>{(g[x.supervisor]??={m:0,r:0,n:0,b:0}); g[x.supervisor].m+=x.meta; g[x.supervisor].r+=x.realizado; g[x.supervisor].n++; if(x.pct>=1) g[x.supervisor].b++;});
   const sl=Object.entries(g).sort((a,b)=>b[1].r/b[1].m-a[1].r/a[1].m);
@@ -142,7 +144,7 @@ function render(){
   const rank=[...dados].sort((a,b)=>b.pct-a.pct); rank.forEach((x,i)=>x.pos=i+1);
   let L=dados.filter(x=>(!filtroSup||x.supervisor==filtroSup)&&x.loja.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(busca));
   L.sort((a,b)=>{const A=a[ordem.k],B=b[ordem.k]; return (typeof A=='string'?A.localeCompare(B):A-B)*ordem.d;});
-  $('tb').innerHTML=L.map(x=>`<tr><td class="r">${x.pos}º</td><td><b>${x.loja}</b>${x.pct>=1?'<span class="ok-tag">BATEU</span>':''}</td><td class="hide-m">${x.supervisor}</td><td class="r">${brl(x.meta)}</td><td class="r">${brl(x.realizado)}</td><td><div class="pb"><div class="mbar"><i class="${x.pct>=1?'ok':''}" style="width:${Math.min(100,x.pct*100)}%"></i></div><b>${pc(x.pct)}</b></div></td></tr>`).join('');
+  $('tb').innerHTML=L.map(x=>`<tr><td class="r">${x.pos}º</td><td><b>${x.loja}${x.aj?'*':''}</b>${x.pct>=1?'<span class="ok-tag">BATEU</span>':''}</td><td class="hide-m">${x.supervisor}</td><td class="r">${brl(x.meta)}</td><td class="r">${brl(x.realizado)}</td><td><div class="pb"><div class="mbar"><i class="${x.pct>=1?'ok':''}" style="width:${Math.min(100,x.pct*100)}%"></i></div><b>${pc(x.pct)}</b></div></td></tr>`).join('');
 }
 $('busca').oninput=e=>{busca=e.target.value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,''); render();};
 document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; ordem={k,d:ordem.k==k?-ordem.d:(k=='loja'||k=='supervisor'||k=='pos'?1:-1)}; render();});
