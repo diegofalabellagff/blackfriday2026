@@ -59,7 +59,16 @@ td .pb{display:flex;align-items:center;gap:8px;min-width:150px}
 td .pb .mbar{flex:1;margin:0}
 td .pb b{min-width:52px;text-align:right}
 .ok-tag{background:var(--laranja);color:var(--txt);font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px;margin-left:6px;white-space:nowrap}
-#ajustes{color:var(--txt);background:#fff8ea;border:1px solid var(--laranja);border-radius:8px;padding:8px 12px}#ajustes:empty{display:none}.nota{font-size:13px;color:var(--cinza);margin-top:12px;line-height:1.5}
+#ajustes{color:var(--txt);background:#fff8ea;border:1px solid var(--laranja);border-radius:8px;padding:8px 12px}#ajustes:empty{display:none}.falta-hero{text-align:right}
+.fl{display:inline-block;font-weight:700;color:var(--vermelho)}
+.fl.cell{font-family:Anton,sans-serif;font-weight:400;font-size:17px;letter-spacing:.2px}
+.fl.ok{color:var(--verde2)}
+.pd .fl{margin-top:8px;font-size:14px}
+.spf{margin-top:6px;font-weight:700;font-size:14px;color:var(--vermelho)}.spf.ok{color:var(--verde2)}
+@media(max-width:640px){.falta-hero{text-align:left}}
+.final{margin-top:14px;background:var(--laranja);color:var(--txt);border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.4}.final b{font-family:Anton,sans-serif;font-weight:400;font-size:19px;letter-spacing:.3px;margin-right:4px}
+.dot.off{background:var(--cinza);animation:none}
+.nota{font-size:13px;color:var(--cinza);margin-top:12px;line-height:1.5}
 .err{background:#fdecea;border:2px solid var(--vermelho);color:var(--vermelho);border-radius:10px;padding:12px;margin-top:12px;display:none}
 @media(max-width:640px){.podio{grid-template-columns:1fr}.hide-m{display:none}td,th{padding:9px 8px;font-size:14px}}
 </style>
@@ -70,24 +79,25 @@ td .pb b{min-width:52px;text-align:right}
   <div><h1>BLACK WEEKEND + DIA DO 30</h1><div class="sub">Batimento de meta · de sexta 27/11 a segunda 30/11</div></div>
   <img src="logo.png" alt="Grupo Fresh Food">
 </header>
-<div class="upd"><span class="dot"></span><span id="upd">Carregando…</span></div>
+<div class="final" id="final" hidden><b>Campanha encerrada.</b> Este é o resultado final do Black Weekend + Dia do 30, com a venda fechada de sexta 27/11 a segunda 30/11.</div>
+<div class="upd"><span class="dot" id="dot"></span><span id="upd">Carregando…</span></div>
 <div class="err" id="err">Não foi possível carregar os dados agora. Tente atualizar a página em alguns minutos.</div>
 
 <section class="hero">
   <div class="row">
-    <div><div class="lbl">Vendido até agora</div><div class="big" id="real">R$ 0</div><div class="lbl" style="margin-top:6px">de <span id="meta">R$ 0</span> de meta geral</div></div>
-    <div style="text-align:right"><div class="lbl">da meta geral</div><div class="pct" id="pct">0%</div></div>
+    <div><div class="lbl" id="realLbl">Vendido até agora</div><div class="big" id="real">R$ 0</div><div class="lbl" style="margin-top:6px">de <span id="meta">R$ 0</span> de meta geral</div></div>
+    <div class="falta-hero"><div class="lbl" id="faltaLbl">Falta para bater a meta geral</div><div class="pct" id="faltaBig">R$ 0</div><div class="lbl" style="margin-top:6px"><span id="pct">0%</span> <span id="pctL">da meta já vendido</span></div></div>
   </div>
   <div class="bar"><i id="barra" style="width:0"></i></div>
 </section>
 
 <div class="kpis">
-  <div class="kpi"><div class="l">Falta vender</div><div class="v" id="falta">R$ 0</div></div>
-  <div class="kpi"><div class="l">Lojas que já bateram</div><div class="v" id="bateram">0</div></div>
-  <div class="kpi"><div class="l">Lojas na disputa</div><div class="v" id="nlojas">0</div></div>
+  <div class="kpi"><div class="l" id="faltaL">Lojas que ainda não bateram</div><div class="v" id="falta">0</div></div>
+  <div class="kpi"><div class="l" id="batL">Lojas que já bateram</div><div class="v" id="bateram">0</div></div>
+  <div class="kpi"><div class="l" id="dispL">Lojas na disputa</div><div class="v" id="nlojas">0</div></div>
 </div>
 
-<h2>PÓDIO: QUEM MAIS AVANÇOU NA META</h2>
+<h2 id="podioT">PÓDIO: QUEM MAIS AVANÇOU NA META</h2>
 <div class="podio" id="podio"></div>
 
 <h2>POR SUPERVISOR</h2>
@@ -96,11 +106,11 @@ td .pb b{min-width:52px;text-align:right}
 <h2>TODAS AS LOJAS</h2>
 <div class="tools"><input id="busca" placeholder="Buscar loja…"><button class="chip on" data-s="">Todos</button><span id="chips"></span></div>
 <table>
-  <thead><tr><th data-k="pos" class="r">#</th><th data-k="loja">Loja</th><th data-k="supervisor" class="hide-m">Supervisor</th><th data-k="meta" class="r">Meta</th><th data-k="realizado" class="r">Vendido</th><th data-k="pct">% da meta</th></tr></thead>
+  <thead><tr><th data-k="pos" class="r">#</th><th data-k="loja">Loja</th><th data-k="supervisor" class="hide-m">Supervisor</th><th data-k="meta" class="r">Meta</th><th data-k="realizado" class="r hide-m">Vendido</th><th data-k="falta" class="r">Falta para a meta</th><th data-k="pct">% da meta</th></tr></thead>
   <tbody id="tb"></tbody>
 </table>
 <p class="nota" id="ajustes"></p>
-<p class="nota">Meta de cada loja: soma da venda de sexta 27/11 a segunda 30/11 (balcão, totem e delivery). A venda do dia em andamento é parcial e atualizada de hora em hora, das 10h às 23h. Os dias que já fecharam entram com o valor final do caixa. O pódio considera a porcentagem da meta de cada loja.</p>
+<p class="nota" id="notaLive">Meta de cada loja: soma da venda de sexta 27/11 a segunda 30/11 (balcão, totem e delivery). A venda do dia em andamento é parcial e atualizada de hora em hora, das 10h às 23h. Os dias que já fecharam entram com o valor final do caixa. O pódio considera a porcentagem da meta de cada loja.</p>
 </div>
 
 <script>
@@ -110,32 +120,36 @@ const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
 const pc=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:v<1?1:0})+'%';
 let dados=[],filtroSup='',busca='',ordem={k:'pct',d:-1};
 const $=id=>document.getElementById(id);
+const fl=(x,cell)=>x.falta>0?`<span class="fl${cell?' cell':''}">${cell?'':'Faltam '}${brl(x.falta)}</span>`:`<span class="fl ok${cell?' cell':''}">${cell?'+'+brl(-x.falta)+' acima':'Bateu, '+brl(-x.falta)+' acima'}</span>`;
 
 async function carregar(){
   try{
     const r=await fetch(URL_API,{headers:{apikey:KEY,Authorization:'Bearer '+KEY},cache:'no-store'});
     if(!r.ok) throw new Error(r.status);
-    dados=(await r.json()).map(x=>{const v=(+x.realizado)+(+x.ajuste||0);return {...x,meta:+x.meta,realizado:v,aj:+x.ajuste||0,pct:+x.meta?v/(+x.meta):0};});
+    dados=(await r.json()).map(x=>{const v=(+x.realizado)+(+x.ajuste||0);return {...x,meta:+x.meta,realizado:v,aj:+x.ajuste||0,pct:+x.meta?v/(+x.meta):0,falta:(+x.meta)-v};});
     $('err').style.display='none'; render();
   }catch(e){ $('err').style.display='block'; }
 }
+const FINAL=Date.now()>=new Date('2026-12-01T05:00:00-03:00').getTime();
 function render(){
+  if(FINAL){$('final').hidden=false;$('dot').classList.add('off');$('realLbl').textContent='Vendido no total';$('pctL').textContent='da meta geral';$('podioT').textContent='PÓDIO FINAL: BRINDE SURPRESA';$('faltaL').textContent='Lojas que não bateram';$('batL').textContent='Lojas que bateram a meta';$('dispL').textContent='Lojas participantes';$('notaLive').textContent='Meta de cada loja: soma da venda de sexta 27/11 a segunda 30/11 (balcão, totem e delivery), com o valor final do caixa de cada dia. O pódio considera a porcentagem da meta de cada loja.';}
   const M=dados.reduce((s,x)=>s+x.meta,0), R=dados.reduce((s,x)=>s+x.realizado,0), P=M?R/M:0;
   $('meta').textContent=brl(M); $('real').textContent=brl(R); $('pct').textContent=pc(P);
   $('barra').style.width=Math.min(100,P*100)+'%';
-  $('falta').textContent=brl(Math.max(0,M-R));
+  $('faltaBig').textContent=M-R>0?brl(M-R):'+'+brl(R-M); $('faltaLbl').textContent=M-R>0?(FINAL?'Ficou faltando para a meta geral':'Falta para bater a meta geral'):'Meta geral batida! Acima da meta em';
+  $('falta').textContent=dados.filter(x=>x.pct<1).length;
   $('bateram').textContent=dados.filter(x=>x.pct>=1).length+' de '+dados.length;
   $('nlojas').textContent=dados.length;
   const t=dados.map(x=>x.atualizado_em).filter(Boolean).sort().pop();
-  $('upd').textContent=t?'Atualizado em '+new Date(t).toLocaleString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'Aguardando a primeira atualização';
+  $('upd').textContent=FINAL?'Resultado final · venda fechada dos 4 dias':t?'Atualizado em '+new Date(t).toLocaleString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'Aguardando a primeira atualização';
   const aj=dados.filter(x=>x.aj); $('ajustes').innerHTML=aj.map(x=>`<b>* ${x.loja}:</b> ${x.ajuste_obs||('inclui ajuste manual de '+brl(x.aj))}`).join('<br>');
   // pódio
   const top=[...dados].sort((a,b)=>b.pct-a.pct).slice(0,3);
-  $('podio').innerHTML=top.map((x,i)=>`<div class="pd ${i==0?'p1':''}"><div class="pos">${i+1}º</div><div class="n">${x.loja}${x.aj?'*':''}</div><div class="s">${x.supervisor}</div><div class="x">${pc(x.pct)}</div><div class="s">${brl(x.realizado)} de ${brl(x.meta)}</div></div>`).join('');
+  $('podio').innerHTML=top.map((x,i)=>`<div class="pd ${i==0?'p1':''}"><div class="pos">${i+1}º</div><div class="n">${x.loja}${x.aj?'*':''}</div><div class="s">${x.supervisor}</div><div class="x">${pc(x.pct)}</div><div class="s">${brl(x.realizado)} de ${brl(x.meta)}</div>${fl(x)}</div>`).join('');
   // supervisores
   const g={}; dados.forEach(x=>{(g[x.supervisor]??={m:0,r:0,n:0,b:0}); g[x.supervisor].m+=x.meta; g[x.supervisor].r+=x.realizado; g[x.supervisor].n++; if(x.pct>=1) g[x.supervisor].b++;});
   const sl=Object.entries(g).sort((a,b)=>b[1].r/b[1].m-a[1].r/a[1].m);
-  $('sups').innerHTML=sl.map(([s,v])=>{const p=v.r/v.m;return `<div class="sp ${filtroSup==s?'on':''}" data-s="${s}"><div class="t"><span class="n">${s}</span><span class="q">${pc(p)}</span></div><div class="m">${brl(v.r)} de ${brl(v.m)} · ${v.n} lojas · ${v.b} bateram</div><div class="mbar"><i class="${p>=1?'ok':''}" style="width:${Math.min(100,p*100)}%"></i></div></div>`}).join('');
+  $('sups').innerHTML=sl.map(([s,v])=>{const p=v.r/v.m;return `<div class="sp ${filtroSup==s?'on':''}" data-s="${s}"><div class="t"><span class="n">${s}</span><span class="q">${pc(p)}</span></div><div class="m">${brl(v.r)} de ${brl(v.m)} · ${v.n} lojas · ${v.b} bateram</div><div class="spf ${v.r>=v.m?'ok':''}">${v.r>=v.m?'Meta batida, acima em '+brl(v.r-v.m):'Faltam '+brl(v.m-v.r)}</div><div class="mbar"><i class="${p>=1?'ok':''}" style="width:${Math.min(100,p*100)}%"></i></div></div>`}).join('');
   document.querySelectorAll('.sp').forEach(el=>el.onclick=()=>{filtroSup=filtroSup==el.dataset.s?'':el.dataset.s; render();});
   $('chips').innerHTML=sl.map(([s])=>`<button class="chip ${filtroSup==s?'on':''}" data-s="${s}">${s}</button>`).join(' ');
   document.querySelector('.chip[data-s=""]').classList.toggle('on',!filtroSup);
@@ -144,10 +158,10 @@ function render(){
   const rank=[...dados].sort((a,b)=>b.pct-a.pct); rank.forEach((x,i)=>x.pos=i+1);
   let L=dados.filter(x=>(!filtroSup||x.supervisor==filtroSup)&&x.loja.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').includes(busca));
   L.sort((a,b)=>{const A=a[ordem.k],B=b[ordem.k]; return (typeof A=='string'?A.localeCompare(B):A-B)*ordem.d;});
-  $('tb').innerHTML=L.map(x=>`<tr><td class="r">${x.pos}º</td><td><b>${x.loja}${x.aj?'*':''}</b>${x.pct>=1?'<span class="ok-tag">BATEU</span>':''}</td><td class="hide-m">${x.supervisor}</td><td class="r">${brl(x.meta)}</td><td class="r">${brl(x.realizado)}</td><td><div class="pb"><div class="mbar"><i class="${x.pct>=1?'ok':''}" style="width:${Math.min(100,x.pct*100)}%"></i></div><b>${pc(x.pct)}</b></div></td></tr>`).join('');
+  $('tb').innerHTML=L.map(x=>`<tr><td class="r">${x.pos}º</td><td><b>${x.loja}${x.aj?'*':''}</b>${x.pct>=1?'<span class="ok-tag">BATEU</span>':''}</td><td class="hide-m">${x.supervisor}</td><td class="r">${brl(x.meta)}</td><td class="r hide-m">${brl(x.realizado)}</td><td class="r">${fl(x,true)}</td><td><div class="pb"><div class="mbar"><i class="${x.pct>=1?'ok':''}" style="width:${Math.min(100,x.pct*100)}%"></i></div><b>${pc(x.pct)}</b></div></td></tr>`).join('');
 }
 $('busca').oninput=e=>{busca=e.target.value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,''); render();};
-document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; ordem={k,d:ordem.k==k?-ordem.d:(k=='loja'||k=='supervisor'||k=='pos'?1:-1)}; render();});
+document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; ordem={k,d:ordem.k==k?-ordem.d:(k=='loja'||k=='supervisor'||k=='pos'||k=='falta'?1:-1)}; render();});
 carregar(); setInterval(carregar,5*60*1000);
 </script>
 </body>
